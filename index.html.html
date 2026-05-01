@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite AutoSalon</title>
+
+    <!-- Bootstrap + Icons -->
+    <link rel="stylesheet" href="f.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background:#f8f9fa; }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1493238792000-8113da705763');
+            height: 100vh;
+            background-size: cover;
+            color: white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+        }
+
+        .hero h1 { font-size:70px; font-weight:bold; }
+
+        .card:hover { transform: scale(1.03); transition:0.3s; }
+
+        .filter-box {
+            background:white;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        footer { background:#111; color:white; padding:20px; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Elite AutoSalon</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cars">Cars</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div>
+        <h1>Elite Cars</h1>
+        <p>Luxury & Performance</p>
+        <a href="#cars" class="btn btn-danger btn-lg">Explore</a>
+    </div>
+</section>
+
+<!-- Filter + Cars -->
+<section id="cars" class="container my-5">
+    <h2 class="text-center mb-4">Cars Collection</h2>
+
+    <!-- Filter -->
+    <div class="filter-box mb-4">
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" id="search" class="form-control" placeholder="Search car...">
+            </div>
+            <div class="col-md-4">
+                <select id="priceFilter" class="form-control">
+                    <option value="all">Narxni tanlang</option>
+                    <option value="low">50,000$ gacha</option>
+                    <option value="low">Qimmat (50,000$ dan yuqori)</option>
+                    <option value="high">Premium </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="carList"></div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="container my-5">
+    <h2 class="text-center mb-4">Savollaringiz bormi? Raqamingizni qoldiring, mutaxassisimiz siz bilan bog‘lanadi</h2>
+
+    <form onsubmit="sendMessage(event)">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <input type="text" class="form-control" placeholder="Name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <input type="email" class="form-control" placeholder="Email" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <textarea class="form-control" placeholder="Message" required></textarea>
+        </div>
+
+        <button class="btn btn-success">Send</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer class="text-center">
+    <p>© 2026 Elite AutoSalon | Premium Cars</p>
+</footer>
+
+<!-- JS -->
+<script>
+const cars = [
+    {name:'BMW X5', price:60000, img:'https://hips.hearstapps.com/hmg-prod/images/2024-bmw-x5-m60i-134-6602d491051b2.jpg?crop=0.702xw:0.591xh;0.131xw,0.276xh&resize=2048'},
+    {name:'Mercedes E-Class', price:55000, img:'https://www.topgear.com/sites/default/files/cars-car/image/2025/05/Original-49014-mercedes-e53-amg-saloon-0002.jpg?w=1280&h=720'},
+    {name:'Audi A6', price:50000, img:'https://media.ed.edmunds-media.com/audi/a6/2025/oem/2025_audi_a6_sedan_prestige_fq_oem_1_815.jpg'},
+    {name:'Mercedes-Benz G-Class', price:25000, img:'https://www.allcarz.ru/wp-content/uploads/2022/01/foto-g-wagon-2021-sale_01.jpg'},
+    {name:'Ferrari SF90', price:593000, img:'https://hips.hearstapps.com/hmg-prod/images/2024-ferrari-sf90-xx-stradale-109-654a668fc71a3.jpg?crop=0.582xw:0.490xh;0.204xw,0.373xh&resize=2048:*'}
+];
+
+const carList = document.getElementById('carList');
+
+function displayCars(list) {
+    carList.innerHTML = '';
+    list.forEach(car => {
+        carList.innerHTML += `
+        <div class="col-md-4 mb-4">
+            <div class="card shadow">
+                <img src="${car.img}" class="card-img-top">
+                <div class="card-body">
+                    <h5>${car.name}</h5>
+                    <p>$${car.price}</p>
+                    <button class="btn btn-primary" onclick="buyCar('${car.name}')">
+                        <i class="bi bi-cart"></i> Buy
+                    </button>
+                </div>
+            </div>
+        </div>`;
+    });
+}
+
+function buyCar(name) {
+    alert(name + 'muvaffaqiyatli qo‘shildi');
+}
+
+function filterCars() {
+    const search = document.getElementById('search').value.toLowerCase();
+    const price = document.getElementById('priceFilter').value;
+
+    let filtered = cars.filter(c => c.name.toLowerCase().includes(search));
+
+    if(price === 'low') filtered = filtered.filter(c => c.price < 50000);
+    if(price === 'high') filtered = filtered.filter(c => c.price >= 50000);
+
+    displayCars(filtered);
+}
+
+// Events
+
+document.getElementById('search').addEventListener('input', filterCars);
+document.getElementById('priceFilter').addEventListener('change', filterCars);
+
+function sendMessage(e) {
+    e.preventDefault();
+    alert('Qiziqish bildirganingizdan mamnunmiz ! Yaqin orada siz bilan bog`lanamiz');
+}
+
+// Init
+
+displayCars(cars);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
